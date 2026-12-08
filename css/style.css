@@ -1,0 +1,13 @@
+  body { font-family: 'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif; }
+
+  /* Cetak: hanya area dokumen A4 yang tampil */
+  @media print {
+    body * { visibility: hidden; }
+    #printable-a4-area, #printable-a4-area * { visibility: visible; }
+    #printable-a4-area {
+      position: absolute; left: 0; top: 0; width: 100%;
+      margin: 0; padding: 20px;
+      box-shadow: none !important; border: none !important;
+    }
+    .no-print { display: none !important; }
+  }

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SIM SDIT ANNIHAYAH</title>
+
+  <!-- Pustaka (versi dikunci agar tampilan tidak berubah sendiri) -->
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script crossorigin src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.24.7/babel.min.js"></script>
+  <!-- Pemindai QR untuk absensi -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js"></script>
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-gray-100">
+  <!-- Layar tunggu: tampil sampai aplikasi siap (kode JSX diterjemahkan di peramban saat pertama dibuka) -->
+  <div id="root">
+    <div style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:system-ui,sans-serif;color:#166534;background:#f3f4f6">
+      <div style="font-size:54px">&#127979;</div>
+      <p style="font-weight:700;margin-top:8px">Memuat SIM SDIT ANNIHAYAH&hellip;</p>
+      <p style="font-size:12px;color:#6b7280">Mohon tunggu sebentar</p>
+    </div>
+  </div>
+
+  <!-- Mode halaman: kosong = aplikasi penuh, "scanner" = pemindai absensi layar penuh (?mode=scanner) -->
+  <script>window.APP_MODE = new URLSearchParams(location.search).get('mode') === 'scanner' ? 'scanner' : '';</script>
+
+  <!-- Alamat server (Google Apps Script) -->
+  <script src="js/config.js"></script>
+
+  <!-- Urutan wajib: Core → Auth → Efek → modul → Laporan → AgendaPrestasi → Kelulusan → App (App terakhir) -->
+  <script type="text/babel" src="js/core.js"></script>
+  <script type="text/babel" src="js/auth.js"></script>
+  <script type="text/babel" src="js/efek.js"></script>
+  <script type="text/babel" src="js/akademik.js"></script>
+  <script type="text/babel" src="js/administrasi.js"></script>
+  <script type="text/babel" src="js/pengaturan.js"></script>
+  <script type="text/babel" src="js/laporan.js"></script>
+  <script type="text/babel" src="js/agendaprestasi.js"></script>
+  <script type="text/babel" src="js/kelulusan.js"></script>
+  <script type="text/babel" src="js/app.js"></script>
+</body>
+</html>
